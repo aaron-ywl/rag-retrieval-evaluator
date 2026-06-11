@@ -1,0 +1,79 @@
+# RAG Retrieval Evaluator 完整运行指南
+
+## 1. 安装依赖
+pip install -r requirements.txt
+
+## 2. 配置 API 密钥
+编辑项目根目录下的 .env 文件，填入以下内容：
+
+OPENAI_API_KEY=你的API密钥
+OPENAI_BASE_URL=https://www.aiping.cn/api/v1
+OPENAI_MODEL=Qwen3.5-Plus
+EMBEDDING_MODEL=Qwen3-Embedding-8B
+RERANK_MODEL=Qwen3-Reranker-8B
+
+## 3. 构建知识库向量索引
+python scripts/build_index.py
+
+可选参数：
+  --kb              知识库文件路径（默认 docs/kb_docs_pretty.json）
+  --collection      ChromaDB 集合名称（默认 customer_service_kb）
+  --persist-dir     向量库持久化目录（默认 data/chroma）
+  --chunk-size      分块大小，字符数（默认 300）
+  --chunk-overlap   分块重叠，字符数（默认 50）
+  --no-chunk        禁止语义分块，整篇入库
+
+## 4. 运行评测
+
+### 4.1 命令行模式
+
+No-LLM 快速评测（不调大模型，Embedding 余弦相似度 + 关键点 + 数字）：
+python scripts/run_eval.py --retriever chroma --no-llm
+
+LLM 完整评测（Qwen3.5-Plus 语义判断 + 关键点 + 数字）：
+python scripts/run_eval.py --retriever chroma
+
+对接外部 HTTP 检索服务：
+# 先启动本地检索服务
+python app.py
+
+# 再跑评测
+python scripts/run_eval.py --retriever http --endpoint http://localhost:9001/retrieve
+
+可选参数：
+  --retriever      检索器选择：chroma 或 http（默认 chroma）
+  --dataset        评测数据集路径（默认 data/golden_qa.json）
+  --top-k          返回文档数量（默认 3）
+  --output-dir     报告输出目录（默认 reports）
+  --no-llm        使用 Embedding 余弦相似度代替 LLM 语义判断
+  --fusion-alpha   向量与 BM25 融合权重，越高向量权重越大（默认 0.6）
+  --rewrite        启用 LLM 查询改写
+  --collection     ChromaDB 集合名称（默认 customer_service_kb）
+  --endpoint       HTTP 检索服务地址（默认 http://localhost:9001/retrieve）
+
+### 4.2 Web 图形界面
+
+python app.py
+
+打开浏览器访问 http://localhost:9001
+
+提供三个功能面板：
+  - 单条评测（No-LLM / LLM）：手动输入问题 + 标准答案，实时输出命中判断
+  - 批量评测：一键评测全部 15 组 QA 对
+  - 对接外部检索服务：输入 HTTP 端点地址，调用外部检索接口
+
+## 5. 查看评测报告
+
+评测完成后，报告生成在 reports/ 目录下：
+
+  reports/eval_summary.md             总览报告：全部指标、各样本详情、改进建议
+  reports/eval_result.csv             详细结果 CSV
+  reports/error_analysis.md           错误分析：rank_mismatch / content_mismatch / both_mismatch
+  reports/hard_negative_analysis.md   干扰文档召回分析
+
+## 6. 生成截图（可选）
+python scripts/capture_screenshots.py
+
+截图保存到 docs/ 目录，需要先安装浏览器驱动：
+pip install playwright
+playwright install chromium
