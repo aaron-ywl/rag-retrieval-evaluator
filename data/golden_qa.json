@@ -1,0 +1,107 @@
+[
+  {
+    "id": "QA001",
+    "question": "怎么申请退款？",
+    "answer": "在订单详情页点击申请退款按钮，选择退款原因，提交后1-3个工作日处理完成。",
+    "must_include": ["订单详情页", "申请退款", "退款原因", "1-3个工作日"],
+    "expected_doc_id": "refund_apply_process"
+  },
+  {
+    "id": "QA002",
+    "question": "快递一般几天到？",
+    "answer": "普通快递3-5个工作日，偏远地区5-7天。",
+    "must_include": ["普通快递", "3-5个工作日", "偏远地区", "5-7天"],
+    "expected_doc_id": "delivery_time_policy"
+  },
+  {
+    "id": "QA003",
+    "question": "优惠券怎么领？",
+    "answer": "在APP首页领券中心或商品详情页领取店铺优惠券，注意查看使用门槛和有效期。",
+    "must_include": ["APP首页", "领券中心", "商品详情页", "店铺优惠券", "使用门槛", "有效期"],
+    "expected_doc_id": "coupon_claim_policy"
+  },
+  {
+    "id": "QA004",
+    "question": "密码忘了怎么找回？",
+    "answer": "点击登录页的忘记密码，通过手机验证码重置。手机号变更需联系客服人工找回。",
+    "must_include": ["登录页", "忘记密码", "手机验证码", "重置", "手机号变更", "人工客服"],
+    "expected_doc_id": "password_reset_policy"
+  },
+  {
+    "id": "QA005",
+    "question": "质量有问题能换吗？",
+    "answer": "签收7天内质量问题可换货，需提供问题照片，运费由商家承担。",
+    "must_include": ["签收7天内", "质量问题", "换货", "问题照片", "运费由商家承担"],
+    "expected_doc_id": "quality_exchange_policy"
+  },
+  {
+    "id": "QA006",
+    "question": "怎么开发票？",
+    "answer": "在订单详情页点击申请发票，可选电子发票或纸质发票，支持个人和企业抬头。",
+    "must_include": ["订单详情页", "申请发票", "电子发票", "纸质发票", "个人抬头", "企业抬头"],
+    "expected_doc_id": "invoice_apply_policy"
+  },
+  {
+    "id": "QA007",
+    "question": "会员怎么升级？",
+    "answer": "根据近12个月消费金额自动计算。银卡满1000元，金卡满5000元，铂金满20000元。",
+    "must_include": ["近12个月", "消费金额", "自动计算", "银卡满1000元", "金卡满5000元", "铂金满20000元"],
+    "expected_doc_id": "membership_upgrade_policy"
+  },
+  {
+    "id": "QA008",
+    "question": "支持哪些支付方式？",
+    "answer": "支持微信、支付宝、银行卡、花呗等。部分商品支持货到付款。",
+    "must_include": ["微信", "支付宝", "银行卡", "花呗", "货到付款"],
+    "expected_doc_id": "payment_methods_policy"
+  },
+  {
+    "id": "QA009",
+    "question": "买错了能取消吗？",
+    "answer": "未发货可直接取消。已发货需拒收或签收后申请退货。",
+    "must_include": ["未发货", "直接取消", "已发货", "拒收", "签收后申请退货"],
+    "expected_doc_id": "order_cancel_policy"
+  },
+  {
+    "id": "QA010",
+    "question": "收到的少了一件怎么办？",
+    "answer": "确认少发后在订单中选择少件漏发并提供开箱视频，核实后补发或退差价。",
+    "must_include": ["少件漏发", "开箱视频", "核实", "补发", "退差价"],
+    "expected_doc_id": "missing_item_policy"
+  },
+  {
+    "id": "QA011",
+    "question": "什么时候补货？",
+    "answer": "可点击到货提醒，补货后会通知您。热门商品一般7-15天补货。",
+    "must_include": ["到货提醒", "补货后通知", "热门商品", "7-15天"],
+    "expected_doc_id": "restock_notification_policy"
+  },
+  {
+    "id": "QA012",
+    "question": "积分怎么用？",
+    "answer": "100积分抵1元，也可在积分商城兑换礼品。积分有效期12个月。",
+    "must_include": ["100积分抵1元", "积分商城", "兑换礼品", "有效期12个月"],
+    "expected_doc_id": "points_usage_policy"
+  },
+  {
+    "id": "QA013",
+    "question": "怎么改收货地址？",
+    "answer": "未发货可在订单详情修改。已发货联系客服尝试拦截但不保证成功。",
+    "must_include": ["未发货", "订单详情", "修改地址", "已发货", "联系客服", "尝试拦截", "不保证成功"],
+    "expected_doc_id": "shipping_address_change_policy"
+  },
+  {
+    "id": "QA014",
+    "question": "能指定快递公司吗？",
+    "answer": "暂不支持指定，可在备注中说明偏好，商家会尽量配合。",
+    "must_include": ["暂不支持指定", "备注", "偏好", "商家尽量配合"],
+    "expected_doc_id": "express_company_preference_policy"
+  },
+  {
+    "id": "QA015",
+    "question": "价保怎么申请？",
+    "answer": "购买后15天内降价可在订单详情申请价保退差价，系统自动审核。",
+    "must_include": ["购买后15天内", "降价", "订单详情", "申请价保", "退差价", "系统自动审核"],
+    "expected_doc_id": "price_protection_policy"
+  }
+]

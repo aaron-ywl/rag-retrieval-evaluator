@@ -1,0 +1,23 @@
+# Environment
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Vector DB (large binary files)
+data/chroma/
+
+# Embedding cache (large JSON)
+data/embedding_cache.json
+
+# Generated reports
+reports/
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
